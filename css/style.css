@@ -1,0 +1,317 @@
+/* Monkey Island — Little Pirates Edition · styles for index.html */
+
+  :root{
+    --ocean-deep:#0b3b44;
+    --ocean:#0e5a66;
+    --ocean-light:#17848f;
+    --sky:#8fd3d9;
+    --gold:#e4a12e;
+    --gold-bright:#f6c84a;
+    --gold-dark:#b67a1c;
+    --jungle:#356b3b;
+    --parchment:#f6e8c8;
+    --parchment-deep:#ecd7a9;
+    --parchment-line:#d8bd8a;
+    --wax:#9c2b22;
+    --wax-dark:#7a1f18;
+    --ink:#34271a;
+    --ink-soft:#5b4a38;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1aa0ab 0%, var(--ocean) 42%, var(--ocean-deep) 100%),
+      var(--ocean-deep);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.55;
+  }
+
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    text-align:center;
+    padding:58px 20px 34px;
+    overflow:hidden;
+  }
+  header.hero::before{
+    /* faint tropical sun glow */
+    content:"";
+    position:absolute;inset:-40% 0 auto 0;height:520px;
+    background:radial-gradient(60% 80% at 50% 0%, rgba(246,200,74,.22), transparent 70%);
+    pointer-events:none;
+  }
+  .kicker{
+    display:inline-block;
+    font-family:"Patrick Hand",cursive;
+    font-size:1.15rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--sky);
+    margin:0 0 6px;
+  }
+  h1.title{
+    font-family:"Pirata One","Patrick Hand",cursive;
+    font-weight:400;
+    font-size:clamp(3rem,10vw,6.2rem);
+    line-height:.92;
+    margin:.1em 0 .18em;
+    color:var(--gold-bright);
+    text-shadow:
+      0 2px 0 var(--gold-dark),
+      0 4px 1px rgba(0,0,0,.35),
+      0 12px 30px rgba(0,0,0,.35);
+    letter-spacing:.01em;
+  }
+  .ribbon{
+    display:inline-block;
+    position:relative;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold) 60%,var(--gold-dark));
+    color:#3a2708;
+    font-family:"Patrick Hand",cursive;
+    font-size:clamp(1rem,2.6vw,1.45rem);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:7px 26px;
+    border-radius:4px;
+    box-shadow:0 4px 0 var(--gold-dark),0 10px 20px rgba(0,0,0,.3);
+  }
+  .ribbon::before,.ribbon::after{
+    content:"";position:absolute;top:0;width:16px;height:100%;
+    background:var(--gold-dark);
+  }
+  .ribbon::before{left:-14px;clip-path:polygon(0 50%,100% 0,100% 100%)}
+  .ribbon::after{right:-14px;clip-path:polygon(0 0,100% 50%,0 100%)}
+
+  .lede{
+    max-width:640px;margin:26px auto 4px;
+    font-size:clamp(1.02rem,2.3vw,1.22rem);
+    color:#eaf6f3;
+  }
+  .lede b{color:#fff}
+
+  /* Language switcher */
+  .langbar{display:flex;gap:7px;justify-content:center;padding:16px 10px 0}
+  .langbtn{
+    font:800 .82rem/1 "Nunito",sans-serif;letter-spacing:.07em;
+    color:#cfe8e6;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;
+    padding:7px 15px;cursor:pointer;transition:.15s;
+  }
+  .langbtn:hover{background:rgba(246,200,74,.2);color:#fff}
+  .langbtn.active{
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    color:#3a2708;border-color:var(--gold-dark);
+  }
+
+  .logo{
+    display:block;width:min(560px,86%);height:auto;margin:4px auto 2px;
+    filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));
+  }
+  .logo[hidden]{display:none}
+
+  /* Part I / Part II chooser */
+  .parts{
+    display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+    margin:30px auto 0;max-width:640px;
+  }
+  .part{
+    position:relative;flex:1 1 240px;min-width:220px;text-decoration:none;
+    border-radius:14px;padding:18px 20px;text-align:center;
+    display:flex;flex-direction:column;gap:4px;align-items:center;
+    transition:.18s;
+  }
+  .part-num{font-family:"Patrick Hand",cursive;font-size:1.75rem;line-height:1}
+  .part-state{font-size:.92rem;font-weight:700}
+  .part-now{
+    background:linear-gradient(180deg,rgba(246,200,74,.22),rgba(246,200,74,.07));
+    box-shadow:0 10px 26px rgba(0,0,0,.3), inset 0 0 0 1px rgba(246,200,74,.5);
+  }
+  .part-now .part-num{color:var(--gold-bright)}
+  .part-now .part-state{color:#eaf6f3}
+  .part-now:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.42), inset 0 0 0 1px rgba(246,200,74,.85)}
+  .part-soon{
+    background:rgba(255,255,255,.05);cursor:default;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .part-soon .part-num{color:#d4ecea}
+  .part-soon .part-state{color:#a9cfcf}
+
+  /* ---------- SHELF ---------- */
+  main{padding:14px 0 10px}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:26px;
+    margin:28px 0 10px;
+  }
+
+  .card{
+    position:relative;
+    background:
+      linear-gradient(180deg, var(--parchment) 0%, var(--parchment-deep) 100%);
+    border-radius:14px;
+    padding:22px 20px 24px;
+    box-shadow:0 18px 40px rgba(0,0,0,.38), inset 0 0 0 2px rgba(255,255,255,.35);
+    border:1px solid rgba(120,85,30,.35);
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .card::after{
+    /* parchment vignette */
+    content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    box-shadow:inset 0 0 60px rgba(120,80,20,.18);
+  }
+
+  .cover-wrap{
+    position:relative;width:100%;max-width:200px;margin:4px auto 16px;
+  }
+  .cover{
+    display:block;width:100%;height:auto;border-radius:4px;
+    box-shadow:
+      0 1px 0 rgba(0,0,0,.2),
+      -6px 0 10px -4px rgba(0,0,0,.35),
+      0 16px 26px rgba(0,0,0,.4);
+    transform:rotate(-1.4deg);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cover-wrap::before{
+    /* book spine */
+    content:"";position:absolute;left:-2px;top:2%;height:96%;width:7px;border-radius:3px 0 0 3px;
+    background:linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,0));
+    transform:rotate(-1.4deg);transform-origin:left center;
+  }
+  .card:hover .cover{transform:rotate(0) translateY(-4px) scale(1.02)}
+
+  .lang{
+    font-family:"Patrick Hand",cursive;
+    font-size:1.5rem;color:var(--wax);margin:0 0 14px;
+  }
+
+  .btns{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:auto}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;font-weight:800;font-size:.98rem;
+    padding:11px 14px;border-radius:10px;cursor:pointer;transition:.15s;
+    border:2px solid transparent;
+  }
+  .btn .ico{font-size:1.05em;line-height:1}
+  .btn .sz{font-weight:600;opacity:.7;font-size:.8em}
+  .btn-primary{
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold) 70%,var(--gold-dark));
+    color:#3a2708;box-shadow:0 4px 0 var(--gold-dark);
+  }
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--gold-dark)}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold-dark)}
+  .btn-ghost{
+    background:rgba(255,255,255,.4);
+    color:var(--ink);border-color:rgba(120,85,30,.5);
+  }
+  .btn-ghost:hover{background:#fff}
+
+  /* Coming soon card */
+  .card.soon{opacity:.96}
+  .card.soon .cover-wrap{
+    display:flex;align-items:center;justify-content:center;
+    aspect-ratio:868/1227;max-width:200px;
+    background:
+      repeating-linear-gradient(135deg, rgba(120,85,30,.10) 0 12px, rgba(120,85,30,.03) 12px 24px),
+      var(--parchment-deep);
+    border:2px dashed rgba(120,85,30,.45);border-radius:6px;
+  }
+  .card.soon .cover-wrap::before{display:none}
+  .soon-mark{font-family:"Patrick Hand",cursive;font-size:3.2rem;color:rgba(120,85,30,.5);line-height:1}
+  .btn[disabled]{pointer-events:none;opacity:.5;filter:grayscale(.4)}
+  .seal{
+    position:absolute;top:-12px;right:-10px;z-index:3;
+    width:72px;height:72px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, #c4453a, var(--wax) 55%, var(--wax-dark));
+    color:#ffe9c7;font-family:"Patrick Hand",cursive;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:.92rem;line-height:1.08;padding:8px;
+    box-shadow:0 6px 14px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.18), inset 0 -6px 10px rgba(0,0,0,.3);
+    transform:rotate(9deg);
+  }
+  .seal-sm{width:60px;height:60px;font-size:.74rem;top:-13px;right:-11px}
+  .seal-float{top:-16px;right:14px;width:90px;height:90px;font-size:1.02rem;z-index:4}
+
+  /* ---------- INFO ---------- */
+  .section-title{
+    font-family:"Patrick Hand",cursive;color:var(--gold-bright);text-align:center;
+    font-size:clamp(1.9rem,5vw,2.4rem);margin:40px 0 0;line-height:1;
+    text-shadow:0 2px 12px rgba(0,0,0,.4);scroll-margin-top:20px;
+  }
+  .section-sub{text-align:center;color:#cfe8e6;margin:6px 0 0;font-size:1rem}
+
+  .panel.part2-panel{
+    position:relative;text-align:center;scroll-margin-top:20px;
+    background:
+      repeating-linear-gradient(135deg, rgba(246,200,74,.06) 0 16px, rgba(246,200,74,.015) 16px 32px),
+      linear-gradient(180deg,#0f6671,#0b4650);
+    border:2px dashed rgba(246,200,74,.45);
+    box-shadow:0 14px 34px rgba(0,0,0,.3);
+  }
+  .panel.part2-panel h2{color:var(--gold-bright)}
+
+  .scroll-note{text-align:center;color:#bfe3e2;font-size:.92rem;margin:4px 0 30px}
+
+  .panel{
+    background:linear-gradient(180deg, var(--parchment) 0%, var(--parchment-deep) 100%);
+    border-radius:16px;padding:30px 28px;margin:34px 0;
+    box-shadow:0 14px 34px rgba(0,0,0,.3), inset 0 0 0 2px rgba(255,255,255,.3);
+    border:1px solid rgba(120,85,30,.35);
+  }
+  .panel h2{
+    font-family:"Patrick Hand",cursive;color:var(--wax);
+    font-size:1.8rem;margin:0 0 .5em;text-align:center;
+  }
+  .print-intro{text-align:center;color:var(--ink-soft);max-width:620px;margin:0 auto}
+  .steps{max-width:600px;margin:16px auto 0;padding-left:1.25em;color:var(--ink-soft)}
+  .steps li{margin:.55em 0;padding-left:.2em}
+  .steps li::marker{color:var(--wax);font-weight:800}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px}
+  .two .box{background:rgba(255,255,255,.4);border-radius:12px;padding:18px 20px;border:1px solid rgba(120,85,30,.25)}
+  .two .box h3{margin:.1em 0 .35em;font-size:1.12rem;color:var(--ink)}
+  .two .box p{margin:.2em 0;color:var(--ink-soft);font-size:.96rem}
+  .two .box .tag{display:inline-block;font-family:"Patrick Hand",cursive;color:var(--wax);font-size:1.05rem;margin-bottom:2px}
+
+  details{margin-top:18px;background:rgba(255,255,255,.34);border-radius:12px;border:1px solid rgba(120,85,30,.25);overflow:hidden}
+  summary{cursor:pointer;padding:14px 18px;font-weight:800;color:var(--ink);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"⚓ ";}
+  details[open] summary{border-bottom:1px solid rgba(120,85,30,.2)}
+  details .body{padding:6px 20px 18px;color:var(--ink-soft)}
+  details .body ol{margin:.4em 0;padding-left:1.3em}
+  details .body li{margin:.3em 0}
+
+  .about{color:#dff0ee;text-align:center;max-width:720px;margin:0 auto;font-size:1rem}
+
+  /* ---------- VIDEO ---------- */
+  .video-panel{text-align:center}
+  .video-frame{
+    width:min(300px,78%);margin:18px auto 2px;
+    aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#06242a;
+    box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 0 0 3px rgba(246,200,74,.55);
+  }
+  .video-frame iframe{display:block;width:100%;height:100%;border:0}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;color:#a9cfcf;font-size:.86rem;
+    padding:34px 20px 48px;line-height:1.7;
+  }
+  footer a{color:#d9ecea}
+  footer .disc{max-width:680px;margin:0 auto 10px;opacity:.85}
+
+  @media (max-width:560px){
+    .two{grid-template-columns:1fr}
+    header.hero{padding-top:40px}
+  }
