@@ -37,7 +37,7 @@
   /* ---- Video — paste the YouTube video id of your Short here after uploading.
      Leave it "" and the video section stays hidden.
      (From a URL like youtube.com/shorts/ABC123xyz  the id is  ABC123xyz.)     */
-  const YT_SHORT_ID = "";
+  const YT_SHORT_ID = "t34ruis09eU";
   const videoSection = document.getElementById("video");
   if (videoSection && YT_SHORT_ID) {
     const frame = document.getElementById("yt-embed");
